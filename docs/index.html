@@ -212,6 +212,54 @@
           
           
             <article class="post-preview">
+              <a href="https://silocitylabs.com/post/2026/tidb-starter-foreign-key-locks/">
+                <h2 class="post-title">TiDB Cloud Starter is stuck on v8.5.3, and the foreign key lock fix is out of reach</h2>
+                
+                  <h3 class="post-subtitle">
+                  Why TiDB Cloud Starter&#39;s lack of upgrades and support is a red flag for production workloads
+                  </h3>
+                
+              </a>
+
+              <span class="post-meta">
+  Posted on December 2, 2026
+  
+</span>
+
+<span class="post-meta">
+  By <a href="https://silocitylabs.com/author/luis-rodriguez">Luis Rodriguez</a>
+</span>
+
+ 
+              <div class="post-entry">
+                
+                  <p><strong>Short version:</strong> If you&rsquo;re thinking about TiDB Cloud Starter (formerly TiDB Serverless) for a production workload that uses foreign keys, know this first. As of December 2, 2026, Starter runs TiDB v8.5.3. On that version, foreign key checks take an <strong>exclusive</strong> lock on the parent row, so concurrent writes that reference the same parent block each other and fail with <code>Error 1205: Lock wait timeout exceeded</code>. TiDB fixed this in <strong>v8.5.6, released April 14, 2026</strong>. Starter users can&rsquo;t upgrade, there&rsquo;s no published date for when Starter will get it, and as a paying Starter customer we couldn&rsquo;t even open a support ticket to ask.</p>
+                  <a href="https://silocitylabs.com/post/2026/tidb-starter-foreign-key-locks/" class="post-read-more">[Read More]</a>
+                
+              </div>
+
+              
+                <span class="post-meta">
+                
+                  #<a href="https://silocitylabs.com/tags/tidb">TiDB</a>&nbsp;
+                
+                  #<a href="https://silocitylabs.com/tags/tidb-cloud">TiDB Cloud</a>&nbsp;
+                
+                  #<a href="https://silocitylabs.com/tags/tidb-cloud-starter">TiDB Cloud Starter</a>&nbsp;
+                
+                  #<a href="https://silocitylabs.com/tags/tidb-serverless">TiDB Serverless</a>&nbsp;
+                
+                  #<a href="https://silocitylabs.com/tags/mysql">MySQL</a>&nbsp;
+                
+                  #<a href="https://silocitylabs.com/tags/foreign-keys">Foreign Keys</a>&nbsp;
+                
+                  #<a href="https://silocitylabs.com/tags/databases">Databases</a>&nbsp;
+                
+                </span>
+              
+            </article>
+          
+            <article class="post-preview">
               <a href="https://silocitylabs.com/post/2026/3-truenas-cron-jobs-worth-setting-up-on-every-home-server/">
                 <h2 class="post-title">TrueNAS Cron Jobs Worth Setting Up on Every Home Server</h2>
                 
@@ -622,47 +670,6 @@ The original goal was mundane—test Go-based serverless functions locally witho
                   #<a href="https://silocitylabs.com/tags/golang">Golang</a>&nbsp;
                 
                   #<a href="https://silocitylabs.com/tags/security">Security</a>&nbsp;
-                
-                </span>
-              
-            </article>
-          
-            <article class="post-preview">
-              <a href="https://silocitylabs.com/post/2026/01/14/negative-rounding/">
-                <h2 class="post-title">OpenSCAD trick - negative rounding</h2>
-                
-              </a>
-
-              <span class="post-meta">
-  Posted on January 14, 2026
-  
-</span>
-
-<span class="post-meta">
-  By <a href="https://silocitylabs.com/author/maave">maave</a>
-</span>
-
- 
-              <div class="post-entry">
-                
-                  <img class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://silocitylabs.com/uploads/2026/negative-chamfer-header.webp" alt="OpenSCAD pins with positive and negative chamfer"/>
-
-<p>Somehow, OpenSCAD has become my main 3D modeling program. It&rsquo;s incredibly powerful for parametric models but it&rsquo;s also brain-intensive. I speed up development with the BOSL2 library. Many BOSL2 objects have built-in rounding features so I don&rsquo;t need to invoke <code>minkowski()</code>.</p>
-<p>A trick with BOSL2 is negative rounding. Instead of cutting a corner, it makes the corner stick out. This is very useful for smoothing sharp edges, tapering pin holes, and generally filleting odd shapes. Make an object with negative rounding/chamfer, then use it to cut another object with subtract().</p>
-                  <a href="https://silocitylabs.com/post/2026/01/14/negative-rounding/" class="post-read-more">[Read More]</a>
-                
-              </div>
-
-              
-                <span class="post-meta">
-                
-                  #<a href="https://silocitylabs.com/tags/openscad">OpenSCAD</a>&nbsp;
-                
-                  #<a href="https://silocitylabs.com/tags/bosl2">BOSL2</a>&nbsp;
-                
-                  #<a href="https://silocitylabs.com/tags/3d-modeling">3d-modeling</a>&nbsp;
-                
-                  #<a href="https://silocitylabs.com/tags/3d">3d</a>&nbsp;
                 
                 </span>
               

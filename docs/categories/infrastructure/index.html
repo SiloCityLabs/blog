@@ -158,6 +158,49 @@
         <div class="posts-list">
           
             <article class="post-preview">
+              <a href="https://silocitylabs.com/post/2026/tidb-starter-foreign-key-locks/">
+                <h2 class="post-title">TiDB Cloud Starter is stuck on v8.5.3, and the foreign key lock fix is out of reach</h2>
+    
+                
+                  <h3 class="post-subtitle">
+                    Why TiDB Cloud Starter&#39;s lack of upgrades and support is a red flag for production workloads
+                  </h3>
+                
+              </a>
+    
+              <p class="post-meta">
+                Posted on December 2, 2026
+              </p>
+              <div class="post-entry">
+                
+                  <p><strong>Short version:</strong> If you&rsquo;re thinking about TiDB Cloud Starter (formerly TiDB Serverless) for a production workload that uses foreign keys, know this first. As of December 2, 2026, Starter runs TiDB v8.5.3. On that version, foreign key checks take an <strong>exclusive</strong> lock on the parent row, so concurrent writes that reference the same parent block each other and fail with <code>Error 1205: Lock wait timeout exceeded</code>. TiDB fixed this in <strong>v8.5.6, released April 14, 2026</strong>. Starter users can&rsquo;t upgrade, there&rsquo;s no published date for when Starter will get it, and as a paying Starter customer we couldn&rsquo;t even open a support ticket to ask.</p>
+                  <a href="https://silocitylabs.com/post/2026/tidb-starter-foreign-key-locks/" class="post-read-more">[Read More]</a>
+                
+              </div>
+    
+              
+                <span class="post-meta">
+                  
+                    #<a href="https://silocitylabs.com/tags/tidb">TiDB</a>&nbsp;
+                  
+                    #<a href="https://silocitylabs.com/tags/tidb-cloud">TiDB Cloud</a>&nbsp;
+                  
+                    #<a href="https://silocitylabs.com/tags/tidb-cloud-starter">TiDB Cloud Starter</a>&nbsp;
+                  
+                    #<a href="https://silocitylabs.com/tags/tidb-serverless">TiDB Serverless</a>&nbsp;
+                  
+                    #<a href="https://silocitylabs.com/tags/mysql">MySQL</a>&nbsp;
+                  
+                    #<a href="https://silocitylabs.com/tags/foreign-keys">Foreign Keys</a>&nbsp;
+                  
+                    #<a href="https://silocitylabs.com/tags/databases">Databases</a>&nbsp;
+                  
+                </span>
+              
+    
+            </article>
+          
+            <article class="post-preview">
               <a href="https://silocitylabs.com/post/2026/digital-ocean-local-runners/">
                 <h2 class="post-title">Local Failover for DigitalOcean Functions</h2>
     

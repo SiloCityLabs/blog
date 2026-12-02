@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TiDB Serverless on SCL Blog</title>
+    <link>https://silocitylabs.com/tags/tidb-serverless/</link>
+    <description>Recent content in TiDB Serverless on SCL Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <managingEditor>team@silocitylabs.com (Silo City Labs)</managingEditor>
+    <webMaster>team@silocitylabs.com (Silo City Labs)</webMaster>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://silocitylabs.com/tags/tidb-serverless/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>TiDB Cloud Starter is stuck on v8.5.3, and the foreign key lock fix is out of reach</title>
+      <link>https://silocitylabs.com/post/2026/tidb-starter-foreign-key-locks/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><author>team@silocitylabs.com (Silo City Labs)</author>
+      <guid>https://silocitylabs.com/post/2026/tidb-starter-foreign-key-locks/</guid>
+      <description>&lt;p&gt;&lt;strong&gt;Short version:&lt;/strong&gt; If you&amp;rsquo;re thinking about TiDB Cloud Starter (formerly TiDB Serverless) for a production workload that uses foreign keys, know this first. As of December 2, 2026, Starter runs TiDB v8.5.3. On that version, foreign key checks take an &lt;strong&gt;exclusive&lt;/strong&gt; lock on the parent row, so concurrent writes that reference the same parent block each other and fail with &lt;code&gt;Error 1205: Lock wait timeout exceeded&lt;/code&gt;. TiDB fixed this in &lt;strong&gt;v8.5.6, released April 14, 2026&lt;/strong&gt;. Starter users can&amp;rsquo;t upgrade, there&amp;rsquo;s no published date for when Starter will get it, and as a paying Starter customer we couldn&amp;rsquo;t even open a support ticket to ask.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

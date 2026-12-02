@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+  <title>TiDB Cloud Starter is stuck on v8.5.3, and the foreign key lock fix is out of reach</title>
+  <meta property="og:title" content="TiDB Cloud Starter is stuck on v8.5.3, and the foreign key lock fix is out of reach" />
+  <meta name="twitter:title" content="TiDB Cloud Starter is stuck on v8.5.3, and the foreign key lock fix is …" />
+  <meta name="description" content="TiDB Cloud Starter has run TiDB v8.5.3 since February 2026. The fix for foreign key lock contention (tidb_foreign_key_check_in_shared_lock) shipped in v8.5.6 in April 2026, and Starter users can&#39;t …">
+  <meta property="og:description" content="TiDB Cloud Starter has run TiDB v8.5.3 since February 2026. The fix for foreign key lock contention (tidb_foreign_key_check_in_shared_lock) shipped in v8.5.6 in April 2026, and Starter users can&#39;t …">
+  <meta name="twitter:description" content="TiDB Cloud Starter has run TiDB v8.5.3 since February 2026. The fix for foreign key lock contention (tidb_foreign_key_check_in_shared_lock) shipped in v8.5.6 in April 2026, and Starter users can&#39;t …">
+  <meta name="author" content=""/>
+  <link href='https://silocitylabs.com/favicon.ico' rel='icon' type='image/x-icon'/>
+  <meta property="og:image" content="https://silocitylabs.com/logo/144x144.png" />
+  <meta name="twitter:image" content="https://silocitylabs.com/logo/144x144.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta property="og:url" content="https://silocitylabs.com/post/2026/tidb-starter-foreign-key-locks/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SCL Blog" />
+  
+  <link rel="canonical" href="https://silocitylabs.com/post/2026/tidb-starter-foreign-key-locks/" />
+  <link rel="amphtml" type="text/html" href="https://silocitylabs.com/amp/post/2026/tidb-starter-foreign-key-locks/">
+  
+  
+  
+  
+  
+  
+  
+
+  <link rel="stylesheet" href="https://d3hc3qdofe5ifg.cloudfront.net/css/bundle.min.css" />
+
+
+  <link rel="manifest" href="https://silocitylabs.com/manifest.webmanifest">
+  <meta name="theme-color" content="#e7e7e7">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-362562709"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-362562709');
+</script>
+</head>
+
+  <body>
+    <nav class="navbar navbar-default navbar-fixed-top navbar-custom">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-navbar">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="https://silocitylabs.com/">SCL Blog</a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="nav navbar-nav navbar-right">
+        
+          
+            <li>
+              <a title="Shop" href="https://shop.silocitylabs.com">Shop</a>
+            </li>
+          
+        
+          
+            <li>
+              <a title="Blog" href="https://silocitylabs.com/">Blog</a>
+            </li>
+          
+        
+          
+            <li>
+              <a title="Games" href="https://silocitygames.com">Games</a>
+            </li>
+          
+        
+          
+            <li>
+              <a title="About" href="https://silocitylabs.com/page/about/">About</a>
+            </li>
+          
+        
+          
+            <li>
+              <a title="Newsletter" href="https://shop.silocitylabs.com/pages/subscribe">Newsletter</a>
+            </li>
+          
+        
+
+        
+
+        
+          <li>
+            <a id="searchBtn" href="#modalSearch" data-toggle="modal" data-target="#modalSearch">
+              <span class="hidden-sm hidden-md hidden-lg">Search</span> <span id="searchGlyph" class="icon icon-search"></span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+        
+          <a title="SCL Blog" href="https://silocitylabs.com/">
+              
+            <img class="avatar-img" src="https://silocitylabs.com/logo/144x144.png" alt="SCL Blog" />
+          </a>
+        
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+
+  <div id="modalSearch" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">Search SCL Blog</h4>
+        </div>
+        <div class="modal-body">
+          <gcse:search></gcse:search>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    
+  
+  
+  
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    <div class="intro-header no-img">
+      
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+            <div class="post-heading">
+              <h1>TiDB Cloud Starter is stuck on v8.5.3, and the foreign key lock fix is out of reach</h1>
+                
+                  
+                    <h2 class="post-subheading">Why TiDB Cloud Starter&#39;s lack of upgrades and support is a red flag for production workloads</h2>
+                  
+                
+                
+                  <span class="post-meta">
+  Posted on December 2, 2026
+  
+</span>
+
+<span class="post-meta">
+  By <a href="https://silocitylabs.com/author/luis-rodriguez">Luis Rodriguez</a>
+</span>
+
+
+                
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+    
+<div class="container">
+  <div class="row">
+    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+      <article role="main" class="blog-post">
+        <p><strong>Short version:</strong> If you&rsquo;re thinking about TiDB Cloud Starter (formerly TiDB Serverless) for a production workload that uses foreign keys, know this first. As of December 2, 2026, Starter runs TiDB v8.5.3. On that version, foreign key checks take an <strong>exclusive</strong> lock on the parent row, so concurrent writes that reference the same parent block each other and fail with <code>Error 1205: Lock wait timeout exceeded</code>. TiDB fixed this in <strong>v8.5.6, released April 14, 2026</strong>. Starter users can&rsquo;t upgrade, there&rsquo;s no published date for when Starter will get it, and as a paying Starter customer we couldn&rsquo;t even open a support ticket to ask.</p>
+<p>We&rsquo;re a paying TiDB Cloud Starter customer, and we&rsquo;re hitting this in production. This post covers the technical problem, how to reproduce it, the timeline from TiDB&rsquo;s own docs, and what the experience says about choosing TiDB Cloud for production.</p>
+<h2 id="key-facts">Key facts</h2>
+<p>All of these come from TiDB&rsquo;s public documentation. Sources are linked at the end.</p>
+<ul>
+<li>TiDB Cloud Starter clusters have run <strong>TiDB v8.5.3 since February 10, 2026</strong>.</li>
+<li><strong>TiDB v8.5.6 was released April 14, 2026.</strong> It added <code>tidb_foreign_key_check_in_shared_lock</code>, which lets foreign key checks use shared locks instead of exclusive ones.</li>
+<li>TiDB Cloud Dedicated moved to v8.5.6 on April 14, v8.5.7 on July 9, and <strong>v8.5.8 on August 28, 2026</strong>. Starter hasn&rsquo;t moved.</li>
+<li>TiDB&rsquo;s docs say Starter version upgrades &ldquo;<strong>cannot be initiated by users</strong>&rdquo;.</li>
+<li>TiDB&rsquo;s upgrade docs say to &ldquo;<strong>contact support to upgrade</strong>&rdquo;. When we tried, the support portal said: <em>&ldquo;You do not have permission to create requests using this Portal.&rdquo;</em></li>
+<li>PingCAP&rsquo;s own best-practices blog recommends <code>tidb_foreign_key_check_in_shared_lock</code> for exactly this contention. Starter customers can&rsquo;t use it.</li>
+</ul>
+<h2 id="timeline">Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feb 10, 2026</td>
+<td>TiDB Cloud Starter upgraded from v7.5.6 to v8.5.3</td>
+</tr>
+<tr>
+<td>Apr 14, 2026</td>
+<td>TiDB v8.5.6 released with shared-lock foreign key checks. Dedicated default moves to v8.5.6</td>
+</tr>
+<tr>
+<td>Jul 9, 2026</td>
+<td>Dedicated default moves to v8.5.7</td>
+</tr>
+<tr>
+<td>Aug 28, 2026</td>
+<td>Dedicated default moves to v8.5.8</td>
+</tr>
+<tr>
+<td>Mid-Nov 2026</td>
+<td>We ask TiDB&rsquo;s community channel whether our Starter cluster can get v8.5.6. Told someone will check with the team</td>
+</tr>
+<tr>
+<td>Dec 2, 2026</td>
+<td>No answer yet. Support portal won&rsquo;t accept our ticket. Starter is still on v8.5.3</td>
+</tr>
+</tbody>
+</table>
+<p>By the time of this post, the fix has been public for more than seven months, and Starter is five patch releases behind Dedicated (v8.5.3 vs v8.5.8).</p>
+<h2 id="why-does-tidb-throw-error-1205-on-foreign-key-inserts">Why does TiDB throw Error 1205 on foreign key inserts?</h2>
+<p>Inserting a child row that has a foreign key makes the database check that the parent row exists. To stop the parent being deleted before the insert commits, the check also locks the parent row.</p>
+<ul>
+<li><strong>MySQL (InnoDB)</strong> takes a <strong>shared</strong> lock on the parent. Any number of transactions can hold a shared lock on the same row at once, so concurrent inserts that reference the same parent don&rsquo;t block each other.</li>
+<li><strong>TiDB before v8.5.6</strong> takes an <strong>exclusive</strong> lock, the same lock <code>SELECT ... FOR UPDATE</code> takes. Only one transaction can hold it at a time. Every other insert that references the same parent waits until that transaction commits, or fails once <code>innodb_lock_wait_timeout</code> (50 seconds by default) runs out.</li>
+</ul>
+<p>TiDB markets itself as MySQL-compatible. This is a real compatibility gap: workloads that run concurrently on MySQL queue up on TiDB v8.5.3.</p>
+<h2 id="why-it-hurts-multi-tenant-schemas-the-most">Why it hurts multi-tenant schemas the most</h2>
+<p>A common multi-tenant design gives nearly every table a <code>tenant_id</code> foreign key to a <code>tenants</code> table. With exclusive locks on foreign key checks, every write in a tenant has to lock that tenant&rsquo;s single row in <code>tenants</code>.</p>
+<p>That means a long background job writing to one table can block a user request writing to a completely different table, just because both belong to the same tenant. User-facing requests such as form submissions and saves fail after 50 seconds while unrelated background work runs.</p>
+<h2 id="how-to-reproduce-it">How to reproduce it</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tenants</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTO_INCREMENT</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">tenant_id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">tenants</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTO_INCREMENT</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">tenant_id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">tenants</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tenants</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">
+</span></span></span></code></pre></div><p>Session A:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">BEGIN</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">-- leave the transaction open
+</span></span></span></code></pre></div><p>Session B:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">
+</span></span></span></code></pre></div><p>On MySQL, session B returns right away. On TiDB v8.5.3, session B waits until session A commits, or fails with error 1205. The two sessions write to different tables and share nothing except the parent row.</p>
+<h2 id="workarounds-on-tidb-cloud-starter">Workarounds on TiDB Cloud Starter</h2>
+<p>Until Starter gets v8.5.6, these are the options:</p>
+<ul>
+<li><strong>Keep write transactions short.</strong> Commit after each unit of work, and never hold a transaction open across slow reads or network calls. This makes each wait shorter, but every write in a tenant still has to take the same row lock.</li>
+<li><strong>Drop foreign key constraints on high-traffic tables.</strong> This removes the parent-row lock entirely, but you give up database-level integrity and have to enforce it in application code.</li>
+<li><strong>Don&rsquo;t turn off <code>foreign_key_checks</code> for the session.</strong> It disables integrity checks on every table that session writes to, which isn&rsquo;t a safe trade in production.</li>
+</ul>
+<p>None of these is as good as the one-line setting change that v8.5.6 allows.</p>
+<h2 id="can-you-upgrade-tidb-cloud-starter-to-get-the-fix">Can you upgrade TiDB Cloud Starter to get the fix?</h2>
+<p>No. TiDB&rsquo;s docs say Starter and Essential version upgrades are handled by TiDB Cloud and &ldquo;cannot be initiated by users&rdquo;. Starter has no maintenance window setting and no opt-in for newer versions.</p>
+<p>Moving to a tier where you control the version, TiDB Cloud Dedicated, isn&rsquo;t an in-place upgrade. It means exporting your data and importing it into a new cluster. TiDB&rsquo;s docs also aren&rsquo;t clear about which version Essential runs: the FAQ lists v7.5.2, while recent release notes mention Essential instances on v8.5.3 or earlier. Neither of those versions has the fix.</p>
+<p>If a production fix means a full data migration anyway, it&rsquo;s fair to consider every database option, not just the next TiDB tier.</p>
+<h2 id="what-this-says-about-the-customer-experience">What this says about the customer experience</h2>
+<p>A database is the one part of the stack you can&rsquo;t easily swap out. Choosing a database vendor means trusting them with your data, your uptime, and your ability to fix things when they break. Here&rsquo;s what that trust has looked like for us:</p>
+<ul>
+<li><strong>We can&rsquo;t control the version, and we can&rsquo;t ask for a new one.</strong> TiDB Cloud decides when our cluster gets fixes, and there&rsquo;s no published schedule. A bug that&rsquo;s fixed upstream still affects us for as long as they choose.</li>
+<li><strong>There&rsquo;s no support channel for paying customers.</strong> TiDB&rsquo;s docs say to contact support to upgrade, but the ticket portal is closed to us. The community channel is the only way in, and a promised follow-up has gone unanswered for two weeks.</li>
+<li><strong>Upgrading to a better plan means migrating.</strong> The tiers are separate products, reached by exporting and importing data. &ldquo;Start small and grow&rdquo; ends up meaning &ldquo;start small and migrate later.&rdquo;</li>
+<li><strong>The pitch and the reality don&rsquo;t match.</strong> TiDB sells MySQL compatibility, and PingCAP&rsquo;s own blog tells developers to use a setting that Starter customers can&rsquo;t get.</li>
+</ul>
+<p>Any one of these on its own would be annoying. Together, they mean a production database where we can&rsquo;t get the fix, can&rsquo;t escalate, and can&rsquo;t upgrade without starting over.</p>
+<h2 id="is-tidb-cloud-starter-a-good-choice-for-production">Is TiDB Cloud Starter a good choice for production?</h2>
+<p>Based on our experience, only if you can live with three things:</p>
+<ol>
+<li><strong>Fixes arrive on TiDB Cloud&rsquo;s schedule, with no published timeline.</strong> Starter can be months and several releases behind upstream and Dedicated.</li>
+<li><strong>Paying Starter customers may not be able to open technical support tickets.</strong> Plan on community channels as your only escalation path.</li>
+<li><strong>Leaving Starter means a full export and import.</strong> There&rsquo;s no in-place path to a tier where you control the version.</li>
+</ol>
+<p>If your workload uses foreign keys heavily, especially a multi-tenant schema where most tables reference one parent table, test concurrent writes under load before you commit to Starter.</p>
+<h2 id="what-were-asking-tidb-for">What we&rsquo;re asking TiDB for</h2>
+<p><strong>For this issue</strong>, either of these would unblock us:</p>
+<ol>
+<li>Roll v8.5.6 or later out to Starter clusters, or let individual clusters opt in early.</li>
+<li>Make <code>tidb_foreign_key_check_in_shared_lock</code> (or its behavior) available on Starter without a version change.</li>
+</ol>
+<p><strong>For the long term</strong>, fixing this one bug isn&rsquo;t enough. Next month there will be another fix we need, and we&rsquo;ll be in the same position. What would actually change things:</p>
+<ol>
+<li><strong>A published upgrade cadence for Starter.</strong> How often clusters move to new versions, and how far behind upstream they&rsquo;re allowed to fall.</li>
+<li><strong>A public Starter changelog with dates.</strong> Which version each region is running, when it changed, and what&rsquo;s coming next.</li>
+<li><strong>Advance notice of upgrades.</strong> A heads-up before a cluster&rsquo;s version changes, so customers can test and plan.</li>
+<li><strong>A way to ask for a fix.</strong> Paying Starter customers should be able to open technical support tickets and get an answer, even if the answer is &ldquo;not until next quarter.&rdquo;</li>
+</ol>
+<p>We aren&rsquo;t asking for special treatment. We&rsquo;re asking for enough visibility to plan around the platform we&rsquo;re paying for.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="what-tidb-version-does-tidb-cloud-starter-run">What TiDB version does TiDB Cloud Starter run?</h3>
+<p>As of December 2, 2026, TiDB v8.5.3, the version it has run since February 10, 2026. You can check your own instance with <code>SELECT VERSION();</code> or <code>SELECT tidb_version();</code>.</p>
+<h3 id="does-tidb-lock-foreign-keys-the-same-way-mysql-does">Does TiDB lock foreign keys the same way MySQL does?</h3>
+<p>No. MySQL InnoDB takes a shared lock on the parent row during a foreign key check. TiDB takes an exclusive lock in pessimistic transactions by default. From v8.5.6, <code>tidb_foreign_key_check_in_shared_lock = ON</code> switches TiDB to shared locks.</p>
+<h3 id="can-i-enable-tidb_foreign_key_check_in_shared_lock-on-tidb-cloud-starter">Can I enable <code>tidb_foreign_key_check_in_shared_lock</code> on TiDB Cloud Starter?</h3>
+<p>Not on v8.5.3. The variable was added in v8.5.6, and Starter users can&rsquo;t upgrade their own instances.</p>
+<h3 id="can-i-upgrade-tidb-cloud-starter-myself">Can I upgrade TiDB Cloud Starter myself?</h3>
+<p>No. TiDB Cloud handles Starter upgrades and doesn&rsquo;t let users start them. TiDB&rsquo;s docs say to contact support, but Starter customers may not have access to technical support tickets.</p>
+<h3 id="is-tidb-cloud-starter-the-same-as-tidb-serverless">Is TiDB Cloud Starter the same as TiDB Serverless?</h3>
+<p>Yes. TiDB Serverless was renamed TiDB Cloud Starter on August 12, 2025.</p>
+<h3 id="how-do-i-avoid-lock-wait-timeouts-with-foreign-keys-on-tidb-v853">How do I avoid lock wait timeouts with foreign keys on TiDB v8.5.3?</h3>
+<p>Keep write transactions short, commit after each unit of work, and avoid holding transactions open across slow queries or network calls. For high-traffic child tables, consider dropping the foreign key constraint and enforcing integrity in application code.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://docs.pingcap.com/tidb/stable/release-8.5.6/">TiDB 8.5.6 Release Notes</a>: shared-lock foreign key checks, released April 14, 2026</li>
+<li><a href="https://docs.pingcap.com/tidb/stable/foreign-key/">FOREIGN KEY Constraints, Locking section</a>: exclusive lock by default, <code>SELECT ... FOR UPDATE</code> behavior</li>
+<li><a href="https://docs.pingcap.com/tidbcloud/tidb-cloud-release-notes/">TiDB Cloud Release Notes in 2026</a>: Starter on v8.5.3 from February 10, Dedicated version history</li>
+<li><a href="https://docs.pingcap.com/tidbcloud/tidb-cloud-faq/">TiDB Cloud FAQs</a>: current TiDB version for each tier</li>
+<li><a href="https://docs.pingcap.com/tidbcloud/serverless-faqs/?plan=starter">TiDB Cloud Starter FAQs</a>: no user upgrades, Serverless renamed to Starter</li>
+<li><a href="https://docs.pingcap.com/tidbcloud/serverless-limitations/">Limitations and Quotas of TiDB Cloud Starter and Essential</a>: upgrades &ldquo;cannot be initiated by users&rdquo;</li>
+<li><a href="https://docs.pingcap.com/tidbcloud/upgrade-tidb-cluster/">Upgrade the TiDB version</a>: &ldquo;contact support to upgrade&rdquo;</li>
+<li><a href="https://www.pingcap.com/blog/best-practices-for-developing-applications-with-tidb/">AI-Assisted Coding: Best Practices for Production (PingCAP blog)</a>: recommends <code>tidb_foreign_key_check_in_shared_lock</code></li>
+</ul>
+      </article>
+
+      <div class="clearfix">
+        <div class="pull-right">
+          <a href="https://github.com/SiloCityLabs/blog/commits/master/content/post/2026/tidb-starter-foreign-key-locks.md">History</a> | 
+          <a href="https://github.com/SiloCityLabs/blog/edit/master/content/post/2026/tidb-starter-foreign-key-locks.md">Make an edit</a>
+        </div>
+      </div>
+      <br />
+
+      
+        <ul class="pager blog-pager">
+          
+            <li class="previous">
+              <a href="https://silocitylabs.com/post/2026/3-truenas-cron-jobs-worth-setting-up-on-every-home-server/" data-toggle="tooltip" data-placement="top" title="TrueNAS Cron Jobs Worth Setting Up on Every Home Server">&larr; Previous Post</a>
+            </li>
+          
+          
+        </ul>
+      
+
+      
+        
+      
+
+    </div>
+  </div>
+</div>
+
+    <footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          <li>
+            <a href="https://silocitylabs.com/index.xml" title="RSS">
+              <span class="icon-stack icon-lg">
+                <i class="icon icon-circle icon-stack-2x"></i>
+                <i class="icon icon-rss icon-stack-1x icon-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+          &nbsp;&bull;&nbsp;
+          2026
+
+          
+            &nbsp;&bull;&nbsp;
+            <a href="https://silocitylabs.com/">SCL Blog</a>
+          
+          
+          &nbsp;&bull;&nbsp;
+          <a id="gitBuild" href="https://github.com/SiloCityLabs/blog/" title="Github">Last built on ...</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+<script src="https://silocitylabs.com/js/bundle.min.js"></script>
+
+<script> hljs.initHighlightingOnLoad(); </script>
+
+
+<script>
+  (function() {
+    var cx = '006156681959470562953:oxkwuulite0';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+</script>
+
+
+
+  </body>
+</html>
+
