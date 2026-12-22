@@ -151,7 +151,7 @@ read errors mapping
 Operation not supported (95)
 ```
 
-This appears to be "NTFS reparse points". That's metadata in NTFS that can't be copied to ZFS. In my case it's basically all symlinks (or similar) for Windows OS files and some OneDrive files which get marked as from-the-cloud. I scoured the log file in Notepad++, carving it up with the Bookmark feature to mark and remove lines until I checked every error. I'm not going to copy these, I don't need them. The most basic of symlink still works:
+This appears to be "NTFS reparse points". That's metadata in NTFS that can't be copied to ZFS. In my case it's basically all symlinks (or similar) for Windows OS files and some OneDrive files which get marked as from-the-cloud. I scoured the log file in Notepad++, carving it up with the Bookmark feature, marking and removing lines until I checked every error. And it's fine. I don't need to copy any of the goofy attributes. The basic symlinks still work:
 
 ```shell
 lrwxrwxrwx  1 truenas_admin root        7 Jul 10  2015 'Documents and Settings' -> ./Users
@@ -220,7 +220,7 @@ total 1
 
 We can see that SMB files are owned by `maave:root` and Filebrowser files are owned by `apps:root`. Permissions are 777, full read/write/execute. Further restrictions are handled by the ACL.
 
-I'll match SMB by changing the owner and group with `chown` to `maave:root`. Then set permissions with `chmod`. `u+rwX,g+rwX,o+rwX`. Capital "X" or lower-case "X" both work here. The capital "X" sets `execute/search only if the file is a directory or already has execute permission for some user` so that random data files don't get the execute bit. However, in NTFS permissions, even the data files have "read and execute" permission which is converted to unix "x" perms. Also the Filebrowser app sets data files to "x". It's all x.
+I'll match SMB by changing the owner and group with `chown` to `maave:root`. Then set permissions with `chmod`. `u+rwX,g+rwX,o+rwX`. Capital "X" or lower-case "x" both work here. The capital "X" sets `execute/search only if the file is a directory or already has execute permission for some user` so that random data files don't get the execute bit. However, in NTFS permissions, even the data files have "read and execute" permission, so that is converted to unix "x" perms. Also the Filebrowser app sets data files to "x". It's all x.
 
 ```shell
 root@truenas[...torage1/truenas-storage1/hdd-backup-1]# chown -R maave:root /mnt/storage1/truenas-storage1/hdd-backup-1
@@ -306,7 +306,7 @@ For the "Home Directory" setting I'll select the new dataset which was mounted u
 
 ### Copying with permissions
 
-Now I'll log in with SSH and my private key. I can still mount with read-only permissions to avoid data goof-ups.
+Now I'll log into SSH with my private key. I'll mount with read-only permissions to avoid data goof-ups.
 
 ```shell
 sudo mount -t ntfs3 -o ro /dev/sdf1 /mnt/direct-mount/
