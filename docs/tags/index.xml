@@ -8,8 +8,22 @@
     <language>en</language>
     <managingEditor>team@silocitylabs.com (Silo City Labs)</managingEditor>
     <webMaster>team@silocitylabs.com (Silo City Labs)</webMaster>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://silocitylabs.com/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Linux</title>
+      <link>https://silocitylabs.com/tags/linux/</link>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate><author>team@silocitylabs.com (Silo City Labs)</author>
+      <guid>https://silocitylabs.com/tags/linux/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>TrueNAS</title>
+      <link>https://silocitylabs.com/tags/truenas/</link>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate><author>team@silocitylabs.com (Silo City Labs)</author>
+      <guid>https://silocitylabs.com/tags/truenas/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Databases</title>
       <link>https://silocitylabs.com/tags/databases/</link>
@@ -78,13 +92,6 @@
       <link>https://silocitylabs.com/tags/homelab/</link>
       <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate><author>team@silocitylabs.com (Silo City Labs)</author>
       <guid>https://silocitylabs.com/tags/homelab/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>TrueNAS</title>
-      <link>https://silocitylabs.com/tags/truenas/</link>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate><author>team@silocitylabs.com (Silo City Labs)</author>
-      <guid>https://silocitylabs.com/tags/truenas/</guid>
       <description></description>
     </item>
     <item>
@@ -974,13 +981,6 @@
       <link>https://silocitylabs.com/tags/duplicates/</link>
       <pubDate>Thu, 13 May 2021 01:30:44 +0000</pubDate><author>team@silocitylabs.com (Silo City Labs)</author>
       <guid>https://silocitylabs.com/tags/duplicates/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Linux</title>
-      <link>https://silocitylabs.com/tags/linux/</link>
-      <pubDate>Thu, 13 May 2021 01:30:44 +0000</pubDate><author>team@silocitylabs.com (Silo City Labs)</author>
-      <guid>https://silocitylabs.com/tags/linux/</guid>
       <description></description>
     </item>
     <item>

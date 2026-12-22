@@ -3,13 +3,34 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://silocitylabs.com/</loc>
-    <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://silocitylabs.com/categories/android/</loc>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/author/</loc>
-    <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/categories/</loc>
-    <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://silocitylabs.com/tags/linux/</loc>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://silocitylabs.com/author/maave/</loc>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://silocitylabs.com/post/</loc>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://silocitylabs.com/tags/</loc>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://silocitylabs.com/tags/truenas/</loc>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://silocitylabs.com/post/2026/12/21/truenas-mount-and-copy/</loc>
+    <lastmod>2026-12-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/tags/databases/</loc>
     <lastmod>2026-12-02T00:00:00+00:00</lastmod>
@@ -24,12 +45,6 @@
     <lastmod>2026-12-02T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/tags/mysql/</loc>
-    <lastmod>2026-12-02T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://silocitylabs.com/post/</loc>
-    <lastmod>2026-12-02T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://silocitylabs.com/tags/</loc>
     <lastmod>2026-12-02T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/tags/tidb/</loc>
@@ -54,9 +69,6 @@
     <lastmod>2026-10-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/tags/homelab/</loc>
-    <lastmod>2026-10-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://silocitylabs.com/tags/truenas/</loc>
     <lastmod>2026-10-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/post/2026/3-truenas-cron-jobs-worth-setting-up-on-every-home-server/</loc>
@@ -188,13 +200,7 @@
     <loc>https://silocitylabs.com/tags/android/</loc>
     <lastmod>2026-04-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://silocitylabs.com/categories/android/</loc>
-    <lastmod>2026-04-14T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://silocitylabs.com/post/2026/05/08/tasker-open-intent/</loc>
-    <lastmod>2026-04-14T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://silocitylabs.com/author/maave/</loc>
     <lastmod>2026-04-14T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/tags/tasker/</loc>
@@ -537,9 +543,6 @@
     <lastmod>2021-05-13T01:30:44+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/tags/duplicates/</loc>
-    <lastmod>2021-05-13T01:30:44+00:00</lastmod>
-  </url><url>
-    <loc>https://silocitylabs.com/tags/linux/</loc>
     <lastmod>2021-05-13T01:30:44+00:00</lastmod>
   </url><url>
     <loc>https://silocitylabs.com/tags/nas/</loc>

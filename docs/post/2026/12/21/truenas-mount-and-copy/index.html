@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+  <title>TrueNAS copy from drive</title>
+  <meta property="og:title" content="TrueNAS copy from drive" />
+  <meta name="twitter:title" content="TrueNAS copy from drive" />
+  <meta name="description" content="
+
+Woohoo, I finally got the NAS set up! It&rsquo;s TrueNAS plus a JBOD enclosure for drives. Time to back up my data. However I want to copy over many gigabytes of data from an old drive and the …">
+  <meta property="og:description" content="
+
+Woohoo, I finally got the NAS set up! It&rsquo;s TrueNAS plus a JBOD enclosure for drives. Time to back up my data. However I want to copy over many gigabytes of data from an old drive and the …">
+  <meta name="twitter:description" content="
+
+Woohoo, I finally got the NAS set up! It&rsquo;s TrueNAS plus a JBOD enclosure for drives. Time to back up my data. However I want to copy over many gigabytes of data from an old drive and the …">
+  <meta name="author" content=""/>
+  <link href='https://silocitylabs.com/favicon.ico' rel='icon' type='image/x-icon'/>
+  <meta property="og:image" content="https://silocitylabs.com/logo/144x144.png" />
+  <meta name="twitter:image" content="https://silocitylabs.com/logo/144x144.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta property="og:url" content="https://silocitylabs.com/post/2026/12/21/truenas-mount-and-copy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SCL Blog" />
+  
+  <link rel="canonical" href="https://silocitylabs.com/post/2026/12/21/truenas-mount-and-copy/" />
+  <link rel="amphtml" type="text/html" href="https://silocitylabs.com/amp/post/2026/12/21/truenas-mount-and-copy/">
+  
+  
+  
+  
+  
+  
+  
+
+  <link rel="stylesheet" href="https://d3hc3qdofe5ifg.cloudfront.net/css/bundle.min.css" />
+
+
+  <link rel="manifest" href="https://silocitylabs.com/manifest.webmanifest">
+  <meta name="theme-color" content="#e7e7e7">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-362562709"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-362562709');
+</script>
+</head>
+
+  <body>
+    <nav class="navbar navbar-default navbar-fixed-top navbar-custom">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-navbar">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="https://silocitylabs.com/">SCL Blog</a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="nav navbar-nav navbar-right">
+        
+          
+            <li>
+              <a title="Shop" href="https://shop.silocitylabs.com">Shop</a>
+            </li>
+          
+        
+          
+            <li>
+              <a title="Blog" href="https://silocitylabs.com/">Blog</a>
+            </li>
+          
+        
+          
+            <li>
+              <a title="Games" href="https://silocitygames.com">Games</a>
+            </li>
+          
+        
+          
+            <li>
+              <a title="About" href="https://silocitylabs.com/page/about/">About</a>
+            </li>
+          
+        
+          
+            <li>
+              <a title="Newsletter" href="https://shop.silocitylabs.com/pages/subscribe">Newsletter</a>
+            </li>
+          
+        
+
+        
+
+        
+          <li>
+            <a id="searchBtn" href="#modalSearch" data-toggle="modal" data-target="#modalSearch">
+              <span class="hidden-sm hidden-md hidden-lg">Search</span> <span id="searchGlyph" class="icon icon-search"></span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+        
+          <a title="SCL Blog" href="https://silocitylabs.com/">
+              
+            <img class="avatar-img" src="https://silocitylabs.com/logo/144x144.png" alt="SCL Blog" />
+          </a>
+        
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+
+  <div id="modalSearch" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">Search SCL Blog</h4>
+        </div>
+        <div class="modal-body">
+          <gcse:search></gcse:search>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    
+  
+  
+  
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    <div class="intro-header no-img">
+      
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+            <div class="post-heading">
+              <h1>TrueNAS copy from drive</h1>
+                
+                
+                  <span class="post-meta">
+  Posted on December 21, 2026
+  
+</span>
+
+<span class="post-meta">
+  By <a href="https://silocitylabs.com/author/maave">maave</a>
+</span>
+
+
+                
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+    
+<div class="container">
+  <div class="row">
+    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+      <article role="main" class="blog-post">
+        <img class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://silocitylabs.com/uploads/2026/truenas-shell.webp" alt="TrueNAS Linux shell command prompt"/>
+
+<p>Woohoo, I finally got the NAS set up! It&rsquo;s TrueNAS plus a JBOD enclosure for drives. Time to back up my data. However I want to copy over many gigabytes of data from an old drive and the TrueNAS web interface doesn&rsquo;t allow me to mount drives directly. TrueNAS wants a ZFS array, I want to mount NTFS without wiping the drive. Let&rsquo;s use the Linux command line to copy my data instead.</p>
+<h2 id="hardware-overview">Hardware overview</h2>
+<p>Let&rsquo;s quickly look at the hardware setup. The server is some old desktop mobo and 2 old SSDs shoved into a 2U rack-mount case. The hard drives for storage go into this Netapp DS4246 JBOD enclosure. &ldquo;JBOD&rdquo;, that&rsquo;s &ldquo;just a bunch of disk&rdquo;, which exposes all the drives to the system as if they were plugged in directly.</p>
+
+    <img class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://silocitylabs.com/uploads/2026/server-stack-in-rack.webp" alt="2U server and JBOD in a wood server rack"/>
+
+<p>This JBOD enclosure has a QSFP port on the back for high data transfer speeds. On the 2U server I installed a LSI 9300-8e host-bus adapter card which has 2 mini-SAS HD port (SFF-8644). So I connect the two with a SFF-8644 to QSFP cable.</p>
+
+    <img class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://silocitylabs.com/uploads/2026/hba-card.webp" alt="oops, wrong backplate on the HBA card"/>
+
+<h2 id="mounting">Mounting</h2>
+<p>Since TrueNAS SCALE is based on Debian I&rsquo;m quite comfortable in the command line. The truenas_admin user has sudo access. Enable SSH under System &gt; Services, and add &ldquo;truenas_admin&rdquo; to &ldquo;Password Login Groups&rdquo;. I should&rsquo;ve done that to avoid any web UI timeout - I set the web UI timeout to 5hr and used System &gt; Shell.</p>
+<p>Use <code>lsblk</code> to find the drive device name. My drive is <code>sdf</code> and I can tell by size that my main partition is <code>sdf2</code>. The <del>4 TB</del> 3.6 TB drives are my storage drives that I&rsquo;ve configured in RAID using the TrueNAS UI.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>~<span class="o">]</span>$ lsblk
+</span></span><span class="line"><span class="cl">NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+</span></span><span class="line"><span class="cl">sda      8:0    <span class="m">0</span>   3.6T  <span class="m">0</span> disk 
+</span></span><span class="line"><span class="cl">└─sda1   8:1    <span class="m">0</span>   3.6T  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">sdb      8:16   <span class="m">0</span>   3.6T  <span class="m">0</span> disk 
+</span></span><span class="line"><span class="cl">└─sdb1   8:17   <span class="m">0</span>   3.6T  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">sdc      8:32   <span class="m">0</span> 238.5G  <span class="m">0</span> disk 
+</span></span><span class="line"><span class="cl">├─sdc1   8:33   <span class="m">0</span>     1M  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">├─sdc2   8:34   <span class="m">0</span>   512M  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">└─sdc3   8:35   <span class="m">0</span>   238G  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">sdd      8:48   <span class="m">0</span> 223.6G  <span class="m">0</span> disk 
+</span></span><span class="line"><span class="cl">├─sdd1   8:49   <span class="m">0</span>     1M  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">├─sdd2   8:50   <span class="m">0</span>   512M  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">└─sdd3   8:51   <span class="m">0</span> 223.1G  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">sde      8:64   <span class="m">0</span>   3.6T  <span class="m">0</span> disk 
+</span></span><span class="line"><span class="cl">└─sde1   8:65   <span class="m">0</span>   3.6T  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">sdf      8:80   <span class="m">0</span> 931.5G  <span class="m">0</span> disk 
+</span></span><span class="line"><span class="cl">├─sdf1   8:81   <span class="m">0</span>   100M  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">├─sdf2   8:82   <span class="m">0</span> 930.8G  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">├─sdf3   8:83   <span class="m">0</span>   558M  <span class="m">0</span> part 
+</span></span><span class="line"><span class="cl">└─sdf4   8:84   <span class="m">0</span>   100M  <span class="m">0</span> part 
+</span></span></code></pre></div><p>Make a new directory in /mnt/ and mount the drive. I mount it read-only to avoid deleting data. I make mistake #1 here - I create the directory with truenas_admin instead of root. The rest of the dataset is root owned and then doled out with TrueNAS&rsquo;s ACL.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>~<span class="o">]</span>$ ls /mnt     
+</span></span><span class="line"><span class="cl">storage1
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>~<span class="o">]</span>$ ls /mnt/storage1 
+</span></span><span class="line"><span class="cl">movies  truenas-storage1
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>~<span class="o">]</span>$ sudo mkdir /mnt/direct-mount
+</span></span><span class="line"><span class="cl"><span class="o">[</span>sudo<span class="o">]</span> password <span class="k">for</span> truenas_admin: 
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>~<span class="o">]</span>$ sudo mount -o ro /dev/sdf2 /mnt/direct-mount
+</span></span><span class="line"><span class="cl">mount: /mnt/direct-mount: unknown filesystem <span class="nb">type</span> <span class="s1">&#39;ntfs&#39;</span>.
+</span></span><span class="line"><span class="cl">       dmesg<span class="o">(</span>1<span class="o">)</span> may have more information after failed mount system call.
+</span></span></code></pre></div><p>Dang. I truly hoped that NTFS would mount without issue in 2026. I still need to specify the file system type:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>~<span class="o">]</span>$ sudo mount -t ntfs3 -o ro /dev/sdf2 /mnt/direct-mount
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>~<span class="o">]</span>$ ls /mnt/direct-mount
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;$GetCurrent&#39;</span>                      AMD                       DumpStack.log       Logs            <span class="s1">&#39;Program Files (x86)&#39;</span>   Reflect_Install.log          Users              hiberfil.sys   temp
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;$Recycle.Bin&#39;</span>                     AMFTrace.log              DumpStack.log.tmp   MSOCache         ProgramData            Sandbox                      Windows            inetpub        xampp
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;$WINRE_BACKUP_PARTITION.MARKER&#39;</span>   BOOTNXT                   END                 Modding          Python26               SteamLibrary                 Windows10Upgrade   log
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;$WinREAgent&#39;</span>                      Config.Msi                ESD                 PerfLogs         Python32              <span class="s1">&#39;System Volume Information&#39;</span>   bootmgr            pagefile.sys
+</span></span><span class="line"><span class="cl"> AI_RecycleBin                    <span class="s1">&#39;Documents and Settings&#39;</span>   HaxLogs.txt        <span class="s1">&#39;Program Files&#39;</span>   Recovery               SystemBoardInfoResult.txt    eclipse            swapfile.sys
+</span></span></code></pre></div><p>Excellent, all my files show up. I actually have a few junk files like pagefile and recycle bin but I&rsquo;m in read-only mode for safety, I&rsquo;m <em>not deleting those</em> right now. I&rsquo;ll do it after verifying the backup.</p>
+<h2 id="copying-the-wrong-way">Copying (the wrong way)</h2>
+<p>Time to copy. I&rsquo;m going to use <code>rsync</code> for reliability and resumability. Option <code>-a</code> preserves timestamps (mistake #2?) and option <code>-P</code> shows a progress meter. This <code>-a</code> option will bite me later as it preserves read/write permissions. I could add here <code>--no-perms --no-owner --no-group</code></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>/mnt/direct-mount<span class="o">]</span>$ mkdir  /mnt/storage1/truenas-storage1/hdd-backup-1/
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>/mnt/direct-mount<span class="o">]</span>$ rsync -aP /mnt/direct-mount/ /mnt/storage1/truenas-storage1/hdd-backup-1/
+</span></span><span class="line"><span class="cl">sending incremental file list
+</span></span><span class="line"><span class="cl">./
+</span></span><span class="line"><span class="cl"><span class="nv">$WINRE_BACKUP_PARTITION</span>.MARKER
+</span></span><span class="line"><span class="cl">              <span class="m">0</span> 100%    0.00kB/s    0:00:00 <span class="o">(</span>xfr#1, ir-chk<span class="o">=</span>1068/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">AMFTrace.log
+</span></span><span class="line"><span class="cl">              <span class="m">2</span> 100%    0.00kB/s    0:00:00 <span class="o">(</span>xfr#2, ir-chk<span class="o">=</span>1067/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">BOOTNXT
+</span></span><span class="line"><span class="cl">              <span class="m">1</span> 100%    0.98kB/s    0:00:00 <span class="o">(</span>xfr#3, ir-chk<span class="o">=</span>1066/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">Documents and Settings -&gt; ./Users
+</span></span><span class="line"><span class="cl">DumpStack.log
+</span></span><span class="line"><span class="cl">          8,192 100%    7.81MB/s    0:00:00 <span class="o">(</span>xfr#4, ir-chk<span class="o">=</span>1064/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">DumpStack.log.tmp
+</span></span><span class="line"><span class="cl">          8,192 100%    7.81MB/s    0:00:00 <span class="o">(</span>xfr#5, ir-chk<span class="o">=</span>1063/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">END
+</span></span><span class="line"><span class="cl">              <span class="m">2</span> 100%    1.95kB/s    0:00:00 <span class="o">(</span>xfr#6, ir-chk<span class="o">=</span>1062/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">HaxLogs.txt
+</span></span><span class="line"><span class="cl">             <span class="m">83</span> 100%   81.05kB/s    0:00:00 <span class="o">(</span>xfr#7, ir-chk<span class="o">=</span>1061/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">Reflect_Install.log
+</span></span><span class="line"><span class="cl">        467,360 100%  111.43MB/s    0:00:00 <span class="o">(</span>xfr#8, ir-chk<span class="o">=</span>1060/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">SystemBoardInfoResult.txt
+</span></span><span class="line"><span class="cl">             <span class="m">31</span> 100%    7.57kB/s    0:00:00 <span class="o">(</span>xfr#9, ir-chk<span class="o">=</span>1059/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">bootmgr
+</span></span><span class="line"><span class="cl">        407,924 100%   64.84MB/s    0:00:00 <span class="o">(</span>xfr#10, ir-chk<span class="o">=</span>1058/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">hiberfil.sys
+</span></span><span class="line"><span class="cl"> 25,057,157,120 100%  502.72MB/s    0:00:47 <span class="o">(</span>xfr#11, ir-chk<span class="o">=</span>1057/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">pagefile.sys
+</span></span><span class="line"><span class="cl"> 34,359,738,368 100%  462.47MB/s    0:01:10 <span class="o">(</span>xfr#12, ir-chk<span class="o">=</span>1056/1070<span class="o">)</span>
+</span></span><span class="line"><span class="cl">swapfile.sys
+</span></span><span class="line"><span class="cl">     16,777,216 100%   39.80MB/s    0:00:00 <span class="o">(</span>xfr#13, ir-chk<span class="o">=</span>1055/1070<span class="o">)</span>
+</span></span></code></pre></div><p>This is much faster than network transfer, it should save me a few hours. I&rsquo;m glad I used <code>rsync</code> rather than <code>cp</code> - I accidentally killed the shell partway through the copy, and I simply ran the same rsync command again to resume where I left off.</p>
+<p>At the very end I see a warning:</p>
+<pre tabindex="0"><code>rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338) [sender=3.2.7]
+</code></pre><p>well the errors are a million lines up in the terminal and I can&rsquo;t scroll back that far. I&rsquo;ll just run rsync again, adding the flag <code>-v</code> for verbose and <code>--log-file=</code> to write to a file.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>/mnt/direct-mount<span class="o">]</span>$ rsync -avP /mnt/direct-mount/ /mnt/storage1/truenas-storage1/hdd-backup-1/ --log-file<span class="o">=</span>/mnt/storage1/truenas-storage1/hdd-backup-1/rsync.log
+</span></span></code></pre></div><pre tabindex="0"><code>2026/05/01 15:13:32 [320013] rsync: [sender] read errors mapping &#34;/mnt/direct-mount/Logs/Application.evtx&#34;: Operation not supported (95)
+&#34;/mnt/direct-mount/Windows/WinSxS/amd64_microsoft-windows-d..oryservices-ntdsapi_31bf3856ad364e35_10.0.19041.2486_none_438f7c8da6760eb7/ntdsapi.dll&#34;: Operation not supported (95)
+2026/05/01 15:15:21 [320013] rsync: [sender] read errors mapping &#34;/mnt/direct-mount/Windows/servicing/Packages/Microsoft-Windows-AppManagement-AppV-Package~31bf3856ad364e35~amd64~~10.0.19041.3208.cat&#34;: Operation not supported (95)
+</code></pre><pre tabindex="0"><code>read errors mapping
+Operation not supported (95)
+</code></pre><p>This appears to be &ldquo;NTFS reparse points&rdquo;. That&rsquo;s metadata in NTFS that can&rsquo;t be copied to ZFS. In my case it&rsquo;s basically all symlinks (or similar) for Windows OS files and some OneDrive files which get marked as from-the-cloud. I scoured the log file in Notepad++, carving it up with the Bookmark feature to mark and remove lines until I checked every error. I&rsquo;m not going to copy these, I don&rsquo;t need them. The most basic of symlink still works:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">lrwxrwxrwx  <span class="m">1</span> truenas_admin root        <span class="m">7</span> Jul <span class="m">10</span>  <span class="m">2015</span> <span class="s1">&#39;Documents and Settings&#39;</span> -&gt; ./Users
+</span></span></code></pre></div><h2 id="permissions-and-acl">Permissions and ACL</h2>
+<p>I double check my files using SMB and the &ldquo;filebrowser&rdquo; app. I can&rsquo;t edit or delete files in the subdirectory. Oops. Let&rsquo;s check permissions. I have another directory &ldquo;Downloads&rdquo; which I created in SMB and apps can access it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>~<span class="o">]</span>$ <span class="nb">cd</span> /mnt/storage1
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>/mnt/storage1<span class="o">]</span>$ ls -l
+</span></span><span class="line"><span class="cl">total <span class="m">33</span>
+</span></span><span class="line"><span class="cl">drwxrwxrwx <span class="m">7</span> root root <span class="m">7</span> May  <span class="m">3</span> 12:25 movies
+</span></span><span class="line"><span class="cl">drwxrwxrwx <span class="m">4</span> root root <span class="m">4</span> May  <span class="m">1</span> 20:40 truenas-storage1
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>~<span class="o">]</span>$ <span class="nb">cd</span> /mnt/storage1/truenas-storage1
+</span></span><span class="line"><span class="cl">root@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span><span class="c1"># ls -l</span>
+</span></span><span class="line"><span class="cl">total <span class="m">12</span>
+</span></span><span class="line"><span class="cl">drwxrwxrwx  <span class="m">2</span> apps  root  <span class="m">3</span> May  <span class="m">1</span> 18:24 filebrowser-test
+</span></span><span class="line"><span class="cl">drwxrwxrwx <span class="m">30</span> truenas_admin root <span class="m">38</span> May  <span class="m">1</span> 19:54 hdd-backup-1
+</span></span><span class="line"><span class="cl">drwxrwxrwx  <span class="m">3</span> maave root  <span class="m">3</span> Apr <span class="m">30</span> 20:15 Downloads
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span>$ <span class="nb">cd</span> hdd-backup-1/SteamLibrary
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>...as-storage1/hdd-backup-1/SteamLibrary<span class="o">]</span>$ ll
+</span></span><span class="line"><span class="cl">total <span class="m">386</span>
+</span></span><span class="line"><span class="cl">drwxr-xr-x  <span class="m">3</span> truenas_admin      <span class="m">5</span> Jul <span class="m">25</span>  <span class="m">2023</span> ./
+</span></span><span class="line"><span class="cl">drwxrwxrwx <span class="m">30</span> truenas_admin     <span class="m">40</span> May  <span class="m">1</span> 18:07 ../
+</span></span><span class="line"><span class="cl">-rwxr-xr-x  <span class="m">1</span> truenas_admin    <span class="m">105</span> Feb <span class="m">13</span>  <span class="m">2022</span> libraryfolder.vdf*
+</span></span><span class="line"><span class="cl">-rwxr-xr-x  <span class="m">1</span> truenas_admin <span class="m">498088</span> Jan <span class="m">16</span>  <span class="m">2022</span> steam.dll*
+</span></span><span class="line"><span class="cl">drwxr-xr-x  <span class="m">6</span> truenas_admin     <span class="m">14</span> Jul <span class="m">25</span>  <span class="m">2023</span> steamapps/
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>...NAL FANTASY XIV - A Realm Reborn/game<span class="o">]</span>$ ls -l
+</span></span><span class="line"><span class="cl">total <span class="m">34612</span>
+</span></span><span class="line"><span class="cl">-rwxr-xr-x <span class="m">1</span> truenas_admin root    <span class="m">93592</span> Apr  <span class="m">3</span>  <span class="m">2022</span> XInputXIV3.dll
+</span></span><span class="line"><span class="cl">-rwxr-xr-x <span class="m">1</span> truenas_admin root    <span class="m">93592</span> Apr  <span class="m">3</span>  <span class="m">2022</span> XInputXIV9.dll
+</span></span><span class="line"><span class="cl">-rwxr-xr-x <span class="m">1</span> truenas_admin root   <span class="m">347216</span> Apr  <span class="m">7</span>  <span class="m">2019</span> bink2w32.dll
+</span></span><span class="line"><span class="cl">-rwxr-xr-x <span class="m">1</span> truenas_admin root   <span class="m">436816</span> Apr  <span class="m">7</span>  <span class="m">2019</span> bink2w64.dll
+</span></span><span class="line"><span class="cl">-rwxr-xr-x <span class="m">1</span> truenas_admin root <span class="m">29084056</span> Apr  <span class="m">3</span>  <span class="m">2022</span> ffxiv.exe
+</span></span><span class="line"><span class="cl">-rwxr-xr-x <span class="m">1</span> truenas_admin root <span class="m">40178584</span> Apr  <span class="m">3</span>  <span class="m">2022</span> ffxiv_dx11.exe
+</span></span><span class="line"><span class="cl">-rwxr-xr-x <span class="m">1</span> truenas_admin root       <span class="m">20</span> Apr  <span class="m">3</span>  <span class="m">2022</span> ffxivgame.bck
+</span></span><span class="line"><span class="cl">-rwxr-xr-x <span class="m">1</span> truenas_admin root       <span class="m">20</span> Apr  <span class="m">3</span>  <span class="m">2022</span> ffxivgame.ver
+</span></span><span class="line"><span class="cl">-rwxr-xr-x <span class="m">1</span> truenas_admin root     <span class="m">1600</span> Apr  <span class="m">3</span>  <span class="m">2022</span> fileinfo.fiin
+</span></span><span class="line"><span class="cl">drwxr-xr-x <span class="m">6</span> truenas_admin root        <span class="m">6</span> May  <span class="m">1</span> 20:10 movie
+</span></span><span class="line"><span class="cl">drwxr-xr-x <span class="m">6</span> truenas_admin root        <span class="m">6</span> May  <span class="m">1</span> 20:10 sqpack
+</span></span></code></pre></div><p>foolish! I&rsquo;ve created the directory as truenas_admin <em>and</em> copied the read-only permissions. The proper way to fix this is in the TrueNAS UI under Datasets &gt; Permissions &gt; Edit. Check &ldquo;Apply permissions recursively&rdquo;. This sets the file owner/group and the access control list for the entire dataset, setting the owner/group to &ldquo;root:root&rdquo;, unix permissions &ldquo;777&rdquo;, and whatever the dataset ACL is.</p>
+<p>But I want to learn how this works via command line and only touch the files that I just added. To check how the permissions should be configured, I&rsquo;ve made some test directories and files using SMB (user &ldquo;maave&rdquo;) and the Filebrowser app.</p>
+<pre tabindex="0"><code>truenas_admin@truenas[/mnt/storage1/truenas-storage1]$ ls -l
+total 35
+drwxrwxrwx 2 apps  root 3 May 16 22:04 filebrowser-test
+-rwxrwxrwx 1 apps  root 3 May 16 22:03 filebrowser-test.txt
+drwxrwxrwx 5 apps  root 5 May 12 10:38 maave
+drwxrwxrwx 2 maave root 3 May 16 21:55 smb-test-maave
+truenas_admin@truenas[/mnt/storage1/truenas-storage1]$ ls -l filebrowser-test
+total 1
+-rwxrwxrwx 1 apps root 3 May 16 22:04 subfile.txt
+truenas_admin@truenas[/mnt/storage1/truenas-storage1]$ ls -l smb-test-maave
+total 1
+-rwxrwxrwx 1 maave root 3 May 16 21:56 asd.txt
+</code></pre><p>We can see that SMB files are owned by <code>maave:root</code> and Filebrowser files are owned by <code>apps:root</code>. Permissions are 777, full read/write/execute. Further restrictions are handled by the ACL.</p>
+<p>I&rsquo;ll match SMB by changing the owner and group with <code>chown</code> to <code>maave:root</code>. Then set permissions with <code>chmod</code>. <code>u+rwX,g+rwX,o+rwX</code>. Capital &ldquo;X&rdquo; or lower-case &ldquo;X&rdquo; both work here. The capital &ldquo;X&rdquo; sets <code>execute/search only if the file is a directory or already has execute permission for some user</code> so that random data files don&rsquo;t get the execute bit. However, in NTFS permissions, even the data files have &ldquo;read and execute&rdquo; permission which is converted to unix &ldquo;x&rdquo; perms. Also the Filebrowser app sets data files to &ldquo;x&rdquo;. It&rsquo;s all x.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">root@truenas<span class="o">[</span>...torage1/truenas-storage1/hdd-backup-1<span class="o">]</span><span class="c1"># chown -R maave:root /mnt/storage1/truenas-storage1/hdd-backup-1</span>
+</span></span><span class="line"><span class="cl">root@truenas<span class="o">[</span>...torage1/truenas-storage1/hdd-backup-1<span class="o">]</span><span class="c1"># chmod -R u+rwX,g+rwX,o+rwX /mnt/storage1/truenas-storage1/hdd-backup-1</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">root@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span><span class="c1"># ls -l</span>
+</span></span><span class="line"><span class="cl">total <span class="m">12</span>
+</span></span><span class="line"><span class="cl">drwxrwxrwx  <span class="m">2</span> apps  root  <span class="m">3</span> May  <span class="m">1</span> 18:24 filebrowser-test
+</span></span><span class="line"><span class="cl">drwxrwxrwx <span class="m">26</span> maave root <span class="m">38</span> May  <span class="m">1</span> 19:54 hdd-backup-1
+</span></span><span class="line"><span class="cl">drwxrwxrwx  <span class="m">3</span> maave root  <span class="m">3</span> Apr <span class="m">30</span> 20:15 Downloads
+</span></span></code></pre></div><p>Then set the ACL. This will allow apps to access the directory despite the group being &ldquo;root&rdquo;. I do this in the TrueNAS web UI, Datasets &gt; truenas-storage1 &gt; Permissions.</p>
+<h3 id="manual-mode">manual mode</h3>
+<p>There&rsquo;s an option in the TrueNAS web UI to reset the ACL for all files but I want to try targeting just this dir. I check the existing ACL with <code>nfs4xdr_getfacl</code></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">root@truenas<span class="o">[</span>/mnt/storage1<span class="o">]</span><span class="c1"># nfs4xdr_getfacl /mnt/storage1/truenas-storage1/</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># File: /mnt/storage1/truenas-storage1/</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># owner: 0</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># group: 0</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># mode: 0o40777</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># trivial_acl: false</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># ACL flags: none</span>
+</span></span><span class="line"><span class="cl">            owner@:rwxpDdaARWcCos:fd-----:allow
+</span></span><span class="line"><span class="cl">            group@:rwxpDdaARWcCos:fd-----:allow
+</span></span><span class="line"><span class="cl">         everyone@:rwxpDdaARWc--s:fd-----:allow
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>/mnt/storage1<span class="o">]</span>$ nfs4xdr_getfacl /mnt/storage1/truenas-storage1/smb-test-maave
+</span></span><span class="line"><span class="cl"><span class="c1"># File: /mnt/storage1/truenas-storage1/smb-test-maave</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># owner: 3000</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># group: 0</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># mode: 0o40777</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># trivial_acl: false</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># ACL flags: none</span>
+</span></span><span class="line"><span class="cl">            owner@:rwxpDdaARWcCos:fd----I:allow
+</span></span><span class="line"><span class="cl">            group@:rwxpDdaARWcCos:fd----I:allow
+</span></span><span class="line"><span class="cl">         everyone@:rwxpDdaARWc--s:fd----I:allow
+</span></span><span class="line"><span class="cl">truenas_admin@truenas<span class="o">[</span>/mnt/storage1<span class="o">]</span>$ nfs4xdr_getfacl /mnt/storage1/truenas-storage1/filebrowser-test
+</span></span><span class="line"><span class="cl"><span class="c1"># File: /mnt/storage1/truenas-storage1/filebrowser-test</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># owner: 568</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># group: 0</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># mode: 0o40777</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># trivial_acl: false</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># ACL flags: none</span>
+</span></span><span class="line"><span class="cl">            owner@:rwxpDdaARWcCos:fd----I:allow
+</span></span><span class="line"><span class="cl">            group@:rwxpDdaARWcCos:fd----I:allow
+</span></span><span class="line"><span class="cl">         everyone@:rwxpDdaARWc--s:fd----I:allow
+</span></span></code></pre></div><p>The ACL is actually the same for each, only the owner is different. I set these permissions with <code>nfs4xdr_setfacl</code></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">root@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span><span class="c1"># nfs4xdr_setfacl -a &#34;owner@:rwxpDdaARWcCos:fd:allow&#34; /mnt/storage1/truenas-storage1/hdd-backup-1</span>
+</span></span><span class="line"><span class="cl">root@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span><span class="c1"># nfs4xdr_setfacl -a &#34;group@:rwxpDdaARWcCos:fd:allow&#34; /mnt/storage1/truenas-storage1/hdd-backup-1</span>
+</span></span><span class="line"><span class="cl">root@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span><span class="c1"># nfs4xdr_setfacl -a &#34;everyone@:rwxpDdaARWc--s:fd:allow&#34; /mnt/storage1/truenas-storage1/hdd-backup-1</span>
+</span></span><span class="line"><span class="cl">root@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span><span class="c1"># ls -l</span>
+</span></span><span class="line"><span class="cl">total <span class="m">12</span>
+</span></span><span class="line"><span class="cl">drwxrwxrwx  <span class="m">2</span> apps  root  <span class="m">3</span> May  <span class="m">1</span> 18:24 filebrowser-test
+</span></span><span class="line"><span class="cl">drwxrwxrwx <span class="m">26</span> maave root <span class="m">34</span> May  <span class="m">1</span> 20:55 hdd-backup-1
+</span></span><span class="line"><span class="cl">drwxrwxrwx  <span class="m">3</span> maave root  <span class="m">3</span> Apr <span class="m">30</span> 20:15 Downloads
+</span></span></code></pre></div><h2 id="copying-files---the-right-way">copying files - the right way</h2>
+<p>I have another drive to copy so let&rsquo;s do it properly in one attempt. I&rsquo;ll mimic TrueNAS&rsquo;s permissions.</p>
+<h3 id="ssh-access">SSH access</h3>
+<p>I want my synced files to have the same permissions as the SMB files. I&rsquo;ll give my user SSH access.</p>
+<p>Setting a home directory is required so I created a new dataset &ldquo;home&rdquo;. Leave the owner as the default &ldquo;root:root&rdquo;. I don&rsquo;t enable SMB/NFS access. The home dir is only for SSH and its keys.</p>
+<p>I&rsquo;ll configure my user for SSH access in the TrueNAS UI under Credentials &gt; Users &gt; Edit. Check &ldquo;SSH Access&rdquo;. I have an SSH key on my personal computer so I copy the contents of <code>~/.ssh/id_rsa.pub</code> to field &ldquo;Public SSH Key&rdquo;. Under &ldquo;Additional Details&rdquo; I&rsquo;ll edit the sudo commands and check &ldquo;Allow all sudo commands&rdquo; - optionally I could limit this by setting &ldquo;Allowed sudo commands&rdquo; to &ldquo;mount&rdquo;.</p>
+<p>For the &ldquo;Home Directory&rdquo; setting I&rsquo;ll select the new dataset which was mounted under <code>/mnt/storage1/home</code>. Check &ldquo;Create Home Directory&rdquo; - this will create the user dir <code>/mnt/storage1/home/maave</code> with owner/group &ldquo;maave:maave&rdquo; and permissions <code>700</code> (no permissions for other users).</p>
+<h3 id="copying-with-permissions">Copying with permissions</h3>
+<p>Now I&rsquo;ll log in with SSH and my private key. I can still mount with read-only permissions to avoid data goof-ups.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">sudo mount -t ntfs3 -o ro /dev/sdf1 /mnt/direct-mount/
+</span></span></code></pre></div><p>On the rsync command I&rsquo;ll set permissions with <code>--chmod=ugo=rwX</code>, which will override any read-only permissions from <code>-a</code>. I can safely ignore the error messages from NTFS attributes.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">rsync -aP --chmod<span class="o">=</span><span class="nv">ugo</span><span class="o">=</span>rwX /mnt/direct-mount/ /mnt/storage1/truenas-storage1/hdd-backup-2/ --log-file<span class="o">=</span>/mnt/storage1/truenas-storage1/hdd-backup-2/rsync.log
+</span></span></code></pre></div><p>The Unix file permissions are correct this time since I used my SMB user and rsync flags.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">maave@truenas:/mnt/storage1/truenas-storage1$ ls -l hdd-backup-2/
+</span></span><span class="line"><span class="cl">total <span class="m">27818</span>
+</span></span><span class="line"><span class="cl">drwxrwxrwx  <span class="m">13</span> maave root        <span class="m">22</span> Dec <span class="m">13</span>  <span class="m">2021</span>  Applications
+</span></span><span class="line"><span class="cl">drwxrwxrwx   <span class="m">3</span> maave root         <span class="m">4</span> Apr <span class="m">21</span> 16:26  CDs
+</span></span><span class="line"><span class="cl">drwxrwxrwx   <span class="m">9</span> maave root        <span class="m">33</span> Jul <span class="m">16</span>  <span class="m">2016</span> <span class="s1">&#39;Desktop (R-LAPTOP)&#39;</span>
+</span></span><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">maave@truenas:/mnt/storage1/truenas-storage1$ ls -l hdd-backup-2/Applications/
+</span></span><span class="line"><span class="cl">total <span class="m">206788</span>
+</span></span><span class="line"><span class="cl">drwxrwxrwx <span class="m">40</span> maave root       <span class="m">255</span> Sep <span class="m">29</span>  <span class="m">2021</span>  CQ-editor
+</span></span><span class="line"><span class="cl">-rwxrwxrwx  <span class="m">1</span> maave root        <span class="m">30</span> Sep <span class="m">29</span>  <span class="m">2021</span>  CQ-editor.cmd
+</span></span><span class="line"><span class="cl">drwxrwxrwx  <span class="m">3</span> maave root         <span class="m">7</span> Nov  <span class="m">2</span>  <span class="m">2017</span>  DS4Windows
+</span></span><span class="line"><span class="cl">...
+</span></span></code></pre></div><h3 id="duplicating-acl">Duplicating ACL</h3>
+<p>Now I can check the ACL on my SMB test folder with <code>nfs4xdr_getfacl</code> and apply the rules with <code>nfs4xdr_setfacl</code></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">maave@truenas<span class="o">[</span>/mnt/storage1<span class="o">]</span>$ nfs4xdr_getfacl /mnt/storage1/truenas-storage1/smb-test-maave
+</span></span><span class="line"><span class="cl"><span class="c1"># File: /mnt/storage1/truenas-storage1/smb-test-maave</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># owner: 3000</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># group: 0</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># mode: 0o40777</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># trivial_acl: false</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># ACL flags: none</span>
+</span></span><span class="line"><span class="cl">            owner@:rwxpDdaARWcCos:fd----I:allow
+</span></span><span class="line"><span class="cl">            group@:rwxpDdaARWcCos:fd----I:allow
+</span></span><span class="line"><span class="cl">         everyone@:rwxpDdaARWc--s:fd----I:allow
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">maave@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span><span class="c1"># nfs4xdr_setfacl -a &#34;owner@:rwxpDdaARWcCos:fd:allow&#34; /mnt/storage1/truenas-storage1/hdd-backup-2</span>
+</span></span><span class="line"><span class="cl">maave@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span><span class="c1"># nfs4xdr_setfacl -a &#34;group@:rwxpDdaARWcCos:fd:allow&#34; /mnt/storage1/truenas-storage1/hdd-backup-2</span>
+</span></span><span class="line"><span class="cl">maave@truenas<span class="o">[</span>/mnt/storage1/truenas-storage1<span class="o">]</span><span class="c1"># nfs4xdr_setfacl -a &#34;everyone@:rwxpDdaARWc--s:fd:allow&#34; /mnt/storage1/truenas-storage1/hdd-backup-2</span>
+</span></span></code></pre></div><p>And it works! I can read and write files from SMB and from the Filebrowser.</p>
+      </article>
+
+      <div class="clearfix">
+        <div class="pull-right">
+          <a href="https://github.com/SiloCityLabs/blog/commits/master/content/post/2026/truenas-mount-and-copy.md">History</a> | 
+          <a href="https://github.com/SiloCityLabs/blog/edit/master/content/post/2026/truenas-mount-and-copy.md">Make an edit</a>
+        </div>
+      </div>
+      <br />
+
+      
+        <ul class="pager blog-pager">
+          
+            <li class="previous">
+              <a href="https://silocitylabs.com/post/2026/tidb-starter-foreign-key-locks/" data-toggle="tooltip" data-placement="top" title="TiDB Cloud Starter is stuck on v8.5.3, and the foreign key lock fix is out of reach">&larr; Previous Post</a>
+            </li>
+          
+          
+        </ul>
+      
+
+      
+        
+      
+
+    </div>
+  </div>
+</div>
+
+    <footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          <li>
+            <a href="https://silocitylabs.com/index.xml" title="RSS">
+              <span class="icon-stack icon-lg">
+                <i class="icon icon-circle icon-stack-2x"></i>
+                <i class="icon icon-rss icon-stack-1x icon-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+          &nbsp;&bull;&nbsp;
+          2026
+
+          
+            &nbsp;&bull;&nbsp;
+            <a href="https://silocitylabs.com/">SCL Blog</a>
+          
+          
+          &nbsp;&bull;&nbsp;
+          <a id="gitBuild" href="https://github.com/SiloCityLabs/blog/" title="Github">Last built on ...</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+<script src="https://silocitylabs.com/js/bundle.min.js"></script>
+
+<script> hljs.initHighlightingOnLoad(); </script>
+
+
+<script>
+  (function() {
+    var cx = '006156681959470562953:oxkwuulite0';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+</script>
+
+
+
+  </body>
+</html>
+
